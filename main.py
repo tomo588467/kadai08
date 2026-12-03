@@ -94,6 +94,72 @@ def janken_play():
                            cpu=cpu,
                            is_win=is_win) # 【追加】勝利判定をHTMLに渡す
 
+# 4. 占いアプリの入力フォーム
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+from datetime import datetime
+# 5. 占いデータ送信先と占い結果表示画面
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+
+    # 名前と生年月日を取得
+    name = request.form.get("name")
+    birthday = request.form.get("birthday")
+
+    try:
+        # 入力不備の確認
+        if not name or not name.strip() or not birthday:
+            raise ValueError
+
+        # 現在日付を数値化
+        today = int(datetime.now().strftime("%Y%m%d"))
+
+        # 生年月日を数値化
+        birth = int(datetime.strptime(
+            birthday, "%Y-%m-%d"
+        ).strftime("%Y%m%d"))
+
+        # 減算結果の絶対値
+        difference = abs(today - birth)
+
+        # 名前の文字数
+        name_length = len(name)
+
+        # 掛け算
+        calculation = difference * name_length
+
+        # 5で割った余り
+        remainder = calculation % 5
+
+        # 占い結果を取得
+        fortune_list = [5, 1, 3, 2, 4]
+        result = fortune_list[remainder]
+
+        # 占いメッセージ
+        if result == 5:
+            result_message = "大吉！最高の一日になるでしょう。"
+        elif result == 4:
+            result_message = "中吉！良いことが起こりそうです。"
+        elif result == 3:
+            result_message = "小吉！小さな幸せが見つかるでしょう。"
+        elif result == 2:
+            result_message = "吉！落ち着いて行動しましょう。"
+        else:
+            result_message = "凶！今日は慎重に過ごしましょう。"
+
+    except ValueError:
+        result = 1
+        result_message = "入力不備で占えませんでした"
+
+    return render_template('uranai_play.html',
+                           name=name,
+                           birthday=birthday,
+                           result=result,
+                           result_message=result_message)
+
 if __name__ == '__main__':
     # portは適宜書き換えてください
     app.run(host="0.0.0.0", port=8888, debug=True)
+    
+    

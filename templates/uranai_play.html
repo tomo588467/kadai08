@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占い結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <main>
+    <h1>占い結果</h1>
+
+    <p>名前：{{ name or "未入力" }}</p>
+    <p>生年月日：{{ birthday or "未入力" }}</p>
+
+    <!-- 占い結果の数値表示 -->
+    <div class="fortune_result">
+      {{ result }} / 5
+    </div>
+
+    <!-- 星による5段階評価 -->
+    <div class="stars">
+      {{ "★" * result }}{{ "☆" * (5 - result) }}
+    </div>
+
+    <!-- 占いメッセージ -->
+    <h2 class="result_message">
+      {{ result_message }}
+    </h2>
+
+    <a href="/uranai">戻る</a>
+  </main>
+</body>
+</html>
