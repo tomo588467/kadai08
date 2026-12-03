@@ -33,11 +33,11 @@ def janken_play():
     # リストの中からランダムに選ぶ
     cpu = random.choice(["rock", "scissor", "paper"])
 
-     # 【追加】接待モードのチェック状態を取得
+     # 接待モードのチェック状態を取得
 
     entertainment = request.form.get("entertainment")
 
-    # 【追加】接待モードの処理
+    # 接待モードの処理
 
     if entertainment == "on":
 
