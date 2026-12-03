@@ -33,22 +33,32 @@ def janken_play():
     # リストの中からランダムに選ぶ
     cpu = random.choice(["rock", "scissor", "paper"])
 
-    # 【追加】接待モードのチェック状態を取得
+     # 【追加】接待モードのチェック状態を取得
+
     entertainment = request.form.get("entertainment")
 
     # 【追加】接待モードの処理
+
     if entertainment == "on":
 
         # 手が未選択の場合はグーとして扱う
+
         if hand is None:
+
             hand = "rock"
 
         # CPUが必ず負ける手を出す
+
         if hand == "rock":
+
             cpu = "scissor"
+
         elif hand == "scissor":
+
             cpu = "paper"
+
         elif hand == "paper":
+
             cpu = "rock"
 
     # じゃんけん処理
